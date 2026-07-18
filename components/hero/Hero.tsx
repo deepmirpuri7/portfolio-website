@@ -1,0 +1,247 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowDown, Mail, Linkedin, Github, Download, Eye, Send } from "lucide-react";
+import ParticleBackground from "./ParticleBackground";
+
+export default function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+
+  const fadeUp = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 30 } as const,
+          animate: { opacity: 1, y: 0 } as const,
+          transition: { duration: 0.7, delay, ease: [0.25, 0.46, 0.45, 0.94] as const },
+        };
+
+  return (
+    <section
+      id="hero"
+      style={{
+        position: "relative",
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "120px 24px 80px",
+        overflow: "hidden",
+      }}
+    >
+      {/* Ambient gradient orbs */}
+      <div
+        className="ambient-gradient"
+        style={{
+          width: "600px",
+          height: "600px",
+          background: "var(--color-accent)",
+          top: "-200px",
+          right: "-200px",
+          opacity: 0.08,
+        }}
+      />
+      <div
+        className="ambient-gradient"
+        style={{
+          width: "500px",
+          height: "500px",
+          background: "var(--color-accent-purple)",
+          bottom: "-150px",
+          left: "-150px",
+          opacity: 0.06,
+        }}
+      />
+
+      <ParticleBackground />
+
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          textAlign: "center",
+          maxWidth: "900px",
+        }}
+      >
+        {/* Status badge */}
+        <motion.div {...fadeUp(0.1)}>
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              padding: "8px 20px",
+              borderRadius: "100px",
+              fontSize: "0.85rem",
+              fontWeight: 500,
+              color: "var(--color-accent)",
+              border: "1px solid rgba(91, 140, 255, 0.2)",
+              background: "rgba(91, 140, 255, 0.05)",
+              marginBottom: "32px",
+            }}
+          >
+            <span
+              style={{
+                width: "8px",
+                height: "8px",
+                borderRadius: "50%",
+                background: "#4ADE80",
+                boxShadow: "0 0 8px rgba(74, 222, 128, 0.5)",
+              }}
+            />
+            Available for opportunities
+          </span>
+        </motion.div>
+
+        {/* Name */}
+        <motion.h1 className="text-display" style={{ marginBottom: "20px" }} {...fadeUp(0.2)}>
+          Deepesh{" "}
+          <span className="gradient-text">Mirpuri</span>
+        </motion.h1>
+
+        {/* Role */}
+        <motion.p
+          {...fadeUp(0.35)}
+          style={{
+            fontSize: "clamp(1rem, 2vw, 1.35rem)",
+            color: "var(--color-text-secondary)",
+            fontWeight: 500,
+            marginBottom: "16px",
+            letterSpacing: "0.05em",
+          }}
+        >
+          AI&nbsp;&nbsp;•&nbsp;&nbsp;Machine Learning&nbsp;&nbsp;•&nbsp;&nbsp;Software Engineering
+        </motion.p>
+
+        {/* Tagline */}
+        <motion.p
+          {...fadeUp(0.45)}
+          className="text-body-lg"
+          style={{
+            color: "var(--color-text-muted)",
+            maxWidth: "650px",
+            margin: "0 auto 40px",
+          }}
+        >
+          Building intelligent systems that automate, analyze, and solve real-world problems.
+        </motion.p>
+
+        {/* CTAs */}
+        <motion.div
+          {...fadeUp(0.55)}
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "16px",
+            justifyContent: "center",
+            marginBottom: "48px",
+          }}
+        >
+          <a href="#projects" className="btn-primary" style={{ textDecoration: "none" }}>
+            <Eye size={18} /> View Projects
+          </a>
+          <a
+            href="/resume.pdf"
+            download
+            className="btn-secondary"
+            style={{ textDecoration: "none" }}
+          >
+            <Download size={18} /> Download Resume
+          </a>
+          <a href="#contact" className="btn-secondary" style={{ textDecoration: "none" }}>
+            <Send size={18} /> Contact Me
+          </a>
+        </motion.div>
+
+        {/* Social quick links */}
+        <motion.div
+          {...fadeUp(0.65)}
+          style={{
+            display: "flex",
+            gap: "16px",
+            justifyContent: "center",
+          }}
+        >
+          {[
+            {
+              icon: <Mail size={20} />,
+              href: "mailto:deepmirpuri7@gmail.com",
+              label: "Email",
+            },
+            {
+              icon: <Linkedin size={20} />,
+              href: "https://linkedin.com/in/deepeshmirpuri",
+              label: "LinkedIn",
+            },
+            {
+              icon: <Github size={20} />,
+              href: "https://github.com/deepmirpuri7",
+              label: "GitHub",
+            },
+          ].map(({ icon, href, label }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("mailto") ? undefined : "_blank"}
+              rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+              aria-label={label}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "48px",
+                height: "48px",
+                borderRadius: "12px",
+                border: "1px solid var(--color-border)",
+                color: "var(--color-text-secondary)",
+                textDecoration: "none",
+                transition: "all var(--transition-base)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = "var(--color-accent)";
+                e.currentTarget.style.color = "var(--color-accent)";
+                e.currentTarget.style.transform = "translateY(-3px)";
+                e.currentTarget.style.boxShadow = "var(--shadow-glow)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "var(--color-border)";
+                e.currentTarget.style.color = "var(--color-text-secondary)";
+                e.currentTarget.style.transform = "translateY(0)";
+                e.currentTarget.style.boxShadow = "none";
+              }}
+            >
+              {icon}
+            </a>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        {...fadeUp(0.8)}
+        style={{
+          position: "absolute",
+          bottom: "32px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "8px",
+          color: "var(--color-text-muted)",
+        }}
+      >
+        <span style={{ fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+          Scroll
+        </span>
+        <motion.div
+          animate={prefersReducedMotion ? {} : { y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ArrowDown size={16} />
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
