@@ -56,18 +56,8 @@ export default function Hero() {
 
       <ParticleBackground />
 
-      <div
-        style={{
-          position: "relative",
-          zIndex: 1,
-          textAlign: "center",
-          maxWidth: "900px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-        }}
-      >
       <motion.div
+        className="hero-badge"
         initial={prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: "-100%" }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -104,6 +94,20 @@ export default function Hero() {
           Looking for opportunities
         </span>
       </motion.div>
+
+      <div
+        className="hero-content"
+        style={{
+          position: "relative",
+          zIndex: 1,
+          textAlign: "center",
+          maxWidth: "900px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+
 
         {/* Name */}
         <motion.h1 className="text-display" style={{ marginBottom: "20px" }} {...fadeUp(0.2)}>
@@ -228,20 +232,25 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        {...fadeUp(0.8)}
+      <div
         style={{
           position: "absolute",
           bottom: "32px",
           left: "50%",
           transform: "translateX(-50%)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "8px",
-          color: "var(--color-text-muted)",
+          zIndex: 10,
         }}
       >
+        <motion.div
+          {...fadeUp(0.8)}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "8px",
+            color: "var(--color-text-muted)",
+          }}
+        >
         <span style={{ fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase" }}>
           Scroll
         </span>
@@ -251,7 +260,19 @@ export default function Hero() {
         >
           <ArrowDown size={16} />
         </motion.div>
-      </motion.div>
+        </motion.div>
+      </div>
+
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .hero-badge {
+            top: 85px !important;
+          }
+          .hero-content {
+            margin-top: 60px;
+          }
+        }
+      `}</style>
     </section>
   );
 }

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import ThemeToggle from "@/components/ui/ThemeToggle";
+
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -173,12 +173,9 @@ export default function Navbar() {
                 {label}
               </a>
             ))}
-            <ThemeToggle />
           </div>
 
-          {/* Mobile Menu Button */}
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }} className="nav-mobile">
-            <ThemeToggle />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}

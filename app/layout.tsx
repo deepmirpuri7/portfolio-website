@@ -6,6 +6,7 @@ import Navbar from "@/components/nav/Navbar";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
 import PageLoader from "@/components/ui/PageLoader";
+import MobileGlowHandler from "@/components/ui/MobileGlowHandler";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -128,6 +129,7 @@ export default function RootLayout({
         <Navbar />
         <main>{children}</main>
         <BackToTop />
+        <MobileGlowHandler />
       </body>
     </html>
   );
