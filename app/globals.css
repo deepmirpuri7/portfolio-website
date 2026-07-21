@@ -8,18 +8,19 @@
   /* Colors */
   --color-bg-primary: #050505;
   --color-bg-secondary: #0B0B0B;
-  --color-bg-card: #121212;
-  --color-bg-card-hover: #1a1a1a;
+  --color-bg-card: rgba(18, 18, 18, 0.7);
+  --color-bg-card-hover: rgba(26, 26, 26, 0.8);
   --color-text-primary: #FFFFFF;
   --color-text-secondary: #B5B5B5;
   --color-text-muted: #777777;
-  --color-accent: #5B8CFF;
-  --color-accent-purple: #7F5AF0;
-  --color-accent-hover: #7BA3FF;
+  --color-accent: #D4D4D4;
+  --color-accent-purple: #A0A0A0;
+  --color-accent-hover: #E5E5E5;
+  --color-icon-accent: #BFA4FF;
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-hover: rgba(255, 255, 255, 0.15);
-  --color-glass: rgba(255, 255, 255, 0.05);
-  --color-glass-strong: rgba(255, 255, 255, 0.1);
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-strong: rgba(255, 255, 255, 0.06);
   --color-overlay: rgba(0, 0, 0, 0.8);
 
   /* Light mode colors */
@@ -42,8 +43,8 @@
 
   /* Shadows */
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
-  --shadow-card-hover: 0 8px 40px rgba(91, 140, 255, 0.1);
-  --shadow-glow: 0 0 40px rgba(91, 140, 255, 0.15);
+  --shadow-card-hover: 0 8px 40px rgba(255, 255, 255, 0.05);
+  --shadow-glow: 0 0 40px rgba(255, 255, 255, 0.08);
 
   /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -64,6 +65,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  overflow-x: hidden;
 }
 
 body {
@@ -71,6 +73,7 @@ body {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   line-height: 1.7;
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -108,7 +111,7 @@ body.light {
    ============================================ */
 
 ::selection {
-  background-color: rgba(91, 140, 255, 0.3);
+  background-color: rgba(212, 212, 212, 0.3);
   color: var(--color-text-primary);
 }
 
@@ -141,14 +144,14 @@ body.light {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-purple));
+  background: linear-gradient(135deg, #FFFFFF, #A0A0A0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-bg {
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-purple));
+  background: linear-gradient(135deg, #D4D4D4, #A0A0A0);
 }
 
 .gradient-border {
@@ -162,7 +165,7 @@ body.light {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-purple));
+  background: linear-gradient(135deg, #D4D4D4, #A0A0A0);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -180,16 +183,38 @@ body.light {
 }
 
 /* ============================================
-   AMBIENT GRADIENT BACKGROUNDS
+   AMBIENT GRADIENT BACKGROUNDS & HOVERS
    ============================================ */
 
 .ambient-gradient {
   position: absolute;
   border-radius: 50%;
   filter: blur(120px);
-  opacity: 0.15;
   pointer-events: none;
   z-index: 0;
+  /* Deep indigo/violet moving to soft magenta-violet */
+  background: linear-gradient(225deg, rgba(10, 10, 15, 0) 0%, rgba(60, 40, 140, 0.15) 50%, rgba(180, 70, 200, 0.25) 100%);
+}
+
+.hover-glow {
+  position: relative;
+}
+
+.hover-glow::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: linear-gradient(225deg, rgba(10, 10, 15, 0) 0%, rgba(60, 40, 140, 0.1) 50%, rgba(180, 70, 200, 0.15) 100%);
+  filter: blur(30px);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hover-glow:hover::before {
+  opacity: 1;
 }
 
 /* ============================================
@@ -204,8 +229,8 @@ body.light {
   border-radius: 12px;
   font-weight: 600;
   font-size: 0.95rem;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-purple));
-  color: white;
+  background: #D4D4D4;
+  color: #050505;
   border: none;
   cursor: pointer;
   transition: all var(--transition-base);
@@ -215,7 +240,8 @@ body.light {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(91, 140, 255, 0.35);
+  background: #E5E5E5;
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
 }
 
 .btn-primary:active {
@@ -241,7 +267,7 @@ body.light {
   border-color: var(--color-accent);
   color: var(--color-accent);
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(91, 140, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.05);
 }
 
 .btn-secondary:active {
@@ -306,7 +332,7 @@ body.light ::-webkit-scrollbar-track {
 .text-heading {
   font-family: var(--font-manrope);
   font-size: clamp(1.75rem, 3.5vw, 3rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -321,6 +347,7 @@ body.light ::-webkit-scrollbar-track {
 .text-body-lg {
   font-size: clamp(1rem, 1.5vw, 1.2rem);
   line-height: 1.7;
+  font-weight: 500;
 }
 
 /* ============================================

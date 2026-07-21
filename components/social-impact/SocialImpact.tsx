@@ -8,28 +8,41 @@ export default function SocialImpact() {
   const impactItems = [
     {
       title: "BLOOM India (NGO)",
-      role: "Media Team Head & Curriculum Development Executive",
+      roles: [
+        {
+          name: "Media Team Head",
+          description:
+            "Led a team of 10 student volunteers on content development, overseeing educational materials and workshop strategy.",
+        },
+        {
+          name: "Curriculum Development Executive",
+          description:
+            "Researched and developed workshop curriculum that simplifies financial concepts through storytelling and digital media.",
+        },
+      ],
       duration: "Apr – Dec",
       icon: <Heart size={24} />,
-      description:
-        "Led a team of 10 student volunteers on content development and designed 8 workshop modules on financial literacy, reaching 200+ participants across 5 locations. Combined media strategy with hands-on curriculum design to make financial concepts accessible to underserved communities.",
       metrics: [
         { value: "10", label: "Volunteers Led" },
-        { value: "8", label: "Workshop Modules" },
-        { value: "200+", label: "Participants Reached" },
-        { value: "5", label: "Locations" },
+        { value: "8", label: "Workshops" },
+        { value: "100+", label: "Participants Reached" },
       ],
     },
     {
       title: "Outreach Program",
-      role: "Loyola College",
+      roles: [
+        {
+          name: "Loyola College",
+          description:
+            "Organized educational support initiatives and awareness campaigns across schools and rural areas. Focused on bridging the educational gap by reaching underserved populations through interactive and engaging outreach programs.",
+        },
+      ],
       duration: "9 months",
       icon: <Users size={24} />,
-      description:
-        "Organized educational support initiatives and awareness campaigns across schools and rural areas. Focused on bridging the educational gap by reaching underserved student populations through interactive and engaging outreach programs.",
       metrics: [
-        { value: "500+", label: "Students Reached" },
+        { value: "200+", label: "People Helped" },
         { value: "15+", label: "Awareness Campaigns" },
+        { value: "30+", label: "Events Conducted" },
       ],
     },
   ];
@@ -48,7 +61,7 @@ export default function SocialImpact() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))",
             gap: "24px",
             maxWidth: "1000px",
             margin: "0 auto",
@@ -57,7 +70,7 @@ export default function SocialImpact() {
           {impactItems.map((item, i) => (
             <ScrollReveal key={item.title} delay={i * 0.15}>
               <div
-                className="glass"
+                className="glass hover-glow"
                 style={{
                   padding: "32px",
                   borderRadius: "20px",
@@ -93,8 +106,8 @@ export default function SocialImpact() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      background: "rgba(91, 140, 255, 0.1)",
-                      color: "var(--color-accent)",
+                      background: "rgba(255, 255, 255, 0.06)",
+                      color: "var(--color-icon-accent)",
                       flexShrink: 0,
                     }}
                   >
@@ -116,24 +129,10 @@ export default function SocialImpact() {
                         display: "flex",
                         alignItems: "center",
                         gap: "8px",
-                        flexWrap: "wrap",
                         fontSize: "0.85rem",
                         color: "var(--color-text-muted)",
                       }}
                     >
-                      <span
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "4px",
-                          color: "var(--color-accent)",
-                          fontWeight: 500,
-                        }}
-                      >
-                        <BookOpen size={13} />
-                        {item.role}
-                      </span>
-                      <span style={{ color: "var(--color-border)" }}>•</span>
                       <span
                         style={{
                           display: "flex",
@@ -148,17 +147,45 @@ export default function SocialImpact() {
                   </div>
                 </div>
 
-                {/* Description */}
-                <p
+                {/* Roles */}
+                <div
                   style={{
-                    fontSize: "0.9rem",
-                    color: "var(--color-text-secondary)",
-                    lineHeight: 1.7,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "16px",
                     marginBottom: "24px",
                   }}
                 >
-                  {item.description}
-                </p>
+                  {item.roles.map((role) => (
+                    <div key={role.name}>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "6px",
+                          color: "var(--color-accent)",
+                          fontWeight: 600,
+                          fontSize: "0.88rem",
+                          marginBottom: "6px",
+                        }}
+                      >
+                        <span style={{ color: "var(--color-icon-accent)", display: "flex" }}>
+                          <BookOpen size={13} />
+                        </span>
+                        {role.name}
+                      </div>
+                      <p
+                        style={{
+                          fontSize: "0.88rem",
+                          color: "var(--color-text-secondary)",
+                          lineHeight: 1.7,
+                        }}
+                      >
+                        {role.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
                 {/* Metrics */}
                 <div

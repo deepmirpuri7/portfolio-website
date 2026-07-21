@@ -101,7 +101,7 @@ export default function ProjectModal({
           marginBottom: "12px",
         }}
       >
-        <span style={{ color: "var(--color-accent)" }}>{icon}</span>
+        <span style={{ color: "var(--color-icon-accent)" }}>{icon}</span>
         <h3
           style={{
             fontSize: "1.05rem",
@@ -189,8 +189,7 @@ export default function ProjectModal({
               zIndex: 2,
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--color-accent)";
-              e.currentTarget.style.color = "var(--color-accent)";
+              e.currentTarget.style.color = "var(--color-icon-accent)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = "var(--color-border)";
@@ -207,9 +206,9 @@ export default function ProjectModal({
               borderRadius: "6px",
               fontSize: "0.78rem",
               fontWeight: 600,
-              background: "rgba(91, 140, 255, 0.1)",
+              background: "rgba(255, 255, 255, 0.06)",
               color: "var(--color-accent)",
-              border: "1px solid rgba(91, 140, 255, 0.15)",
+              border: "1px solid var(--color-border-hover)",
             }}
           >
             {project.category}
@@ -262,29 +261,7 @@ export default function ProjectModal({
               {project.result}
             </span>
           </div>
-
-          {/* Image placeholder */}
-          <div
-            style={{
-              width: "100%",
-              aspectRatio: "16/9",
-              borderRadius: "16px",
-              background:
-                "linear-gradient(135deg, rgba(91, 140, 255, 0.1), rgba(127, 90, 240, 0.1))",
-              border: "1px solid var(--color-border)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "var(--color-text-muted)",
-              fontSize: "0.85rem",
-              marginBottom: "32px",
-            }}
-          >
-            {/* TODO: replace with real project screenshot */}
-            Project Screenshot
-          </div>
         </div>
-
         {/* Content */}
         <div style={{ padding: "0 40px 40px" }}>
           <SectionBlock icon={<Sparkles size={18} />} title="Overview">
@@ -313,9 +290,9 @@ export default function ProjectModal({
                     borderRadius: "8px",
                     fontSize: "0.82rem",
                     fontWeight: 500,
-                    background: "rgba(91, 140, 255, 0.08)",
+                    background: "rgba(255, 255, 255, 0.04)",
                     color: "var(--color-accent)",
-                    border: "1px solid rgba(91, 140, 255, 0.15)",
+                    border: "1px solid var(--color-border-hover)",
                   }}
                 >
                   {tech}

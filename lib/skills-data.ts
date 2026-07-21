@@ -14,8 +14,9 @@ export const skillCategories: SkillCategory[] = [
     name: "Machine Learning",
     icon: "Brain",
     skills: [
-      "Linear Regression",
-      "SVM",
+      "Computer Vision",
+      "ML-Driven Automation",
+      "Intent Classification",
       "Decision Trees",
       "K-Means Clustering",
       "Google Colab",

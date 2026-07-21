@@ -44,7 +44,7 @@ export default function ParticleBackground() {
     const drawParticle = (p: (typeof particles)[0]) => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(91, 140, 255, ${p.opacity})`;
+      ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
       ctx.fill();
     };
 
@@ -59,7 +59,7 @@ export default function ParticleBackground() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(91, 140, 255, ${0.06 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${0.06 * (1 - dist / 120)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

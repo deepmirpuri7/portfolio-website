@@ -149,11 +149,11 @@ export default function Navbar() {
                   textDecoration: "none",
                   color:
                     activeSection === href.slice(1)
-                      ? "var(--color-accent)"
+                      ? "var(--color-text-primary)"
                       : "var(--color-text-secondary)",
                   background:
                     activeSection === href.slice(1)
-                      ? "rgba(91, 140, 255, 0.1)"
+                      ? "rgba(255, 255, 255, 0.08)"
                       : "transparent",
                   transition: "all var(--transition-fast)",
                 }}
@@ -210,6 +210,12 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
+            onClick={(e) => {
+              // Close on outside tap (when clicking the overlay background itself)
+              if (e.target === e.currentTarget) {
+                setMobileOpen(false);
+              }
+            }}
             style={{
               position: "fixed",
               inset: 0,
@@ -241,14 +247,14 @@ export default function Navbar() {
                   textDecoration: "none",
                   color:
                     activeSection === href.slice(1)
-                      ? "var(--color-accent)"
+                      ? "var(--color-text-primary)"
                       : "var(--color-text-primary)",
                   width: "100%",
                   maxWidth: "300px",
                   textAlign: "center",
                   background:
                     activeSection === href.slice(1)
-                      ? "rgba(91, 140, 255, 0.1)"
+                      ? "rgba(255, 255, 255, 0.08)"
                       : "transparent",
                 }}
               >

@@ -2,14 +2,13 @@
 
 import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { User, Briefcase, GraduationCap, Rocket } from "lucide-react";
+import { Briefcase, GraduationCap, Rocket } from "lucide-react";
 
 export default function About() {
   const highlights = [
-    { icon: <Briefcase size={20} />, label: "4 Internships", sublabel: "Across AI, ML & Backend" },
+    { icon: <Briefcase size={20} />, label: "Multiple Internships", sublabel: "Across AI, ML & Backend" },
     { icon: <GraduationCap size={20} />, label: "BCA Graduate", sublabel: "Loyola College, First Class" },
     { icon: <Rocket size={20} />, label: "Production ML", sublabel: "Real systems, not tutorials" },
-    { icon: <User size={20} />, label: "Open to Work", sublabel: "AI/ML & Backend roles" },
   ];
 
   return (
@@ -19,7 +18,7 @@ export default function About() {
     >
       <div className="section-container">
         <SectionHeading
-          title="About Me"
+          title="About"
           subtitle="Building systems that ship, not just models that demo."
         />
 
@@ -41,22 +40,21 @@ export default function About() {
               }}
             >
               <p style={{ marginBottom: "20px" }}>
-                I&apos;m a Computer Applications graduate with a focus on turning ML research into 
-                working software. Across four internships — spanning telecom IVR systems, backend 
-                automation, and classical ML pipelines — I&apos;ve consistently shipped real models 
+                A Computer Applications graduate with a focus on turning ML research into
+                working software. Across multiple internships spanning telecom IVR systems, backend
+                automation, and classical ML pipelines, consistently shipped real models
                 and tools that solve actual business problems, not classroom exercises.
               </p>
               <p style={{ marginBottom: "20px" }}>
-                My strongest work sits at the intersection of machine learning and systems engineering: 
-                building ML-powered intent classifiers for live telecom call flows, automating 
-                operations workflows that save teams 10+ hours a week, and developing computer vision 
-                systems that run at real-time speeds. I&apos;m equally comfortable training and tuning 
-                models as I am designing the backend infrastructure that serves them.
+                The strongest work sits at the intersection of machine learning and systems engineering:
+                building ML-powered intent classifiers for live telecom call flows, automating
+                operations workflows that save teams 10+ hours a week, and developing computer vision
+                systems that run at real-time speeds.
               </p>
               <p>
-                I&apos;m currently looking for an AI/ML or backend engineering role where I can 
-                contribute to a team building production-grade, intelligent software — systems that 
-                need to be reliable, fast, and actually useful.
+                Currently looking for an AI/ML or backend engineering role on a team building
+                production-grade, intelligent software: systems that need to be reliable, fast, and
+                actually useful.
               </p>
             </div>
           </ScrollReveal>
@@ -65,14 +63,15 @@ export default function About() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gridTemplateColumns: "repeat(3, 1fr)",
                 gap: "16px",
               }}
+              className="about-highlights-grid"
             >
               {highlights.map(({ icon, label, sublabel }, i) => (
                 <div
                   key={i}
-                  className="glass"
+                  className="glass hover-glow"
                   style={{
                     padding: "20px 24px",
                     borderRadius: "16px",
@@ -99,8 +98,8 @@ export default function About() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      background: "rgba(91, 140, 255, 0.1)",
-                      color: "var(--color-accent)",
+                      background: "rgba(255, 255, 255, 0.06)",
+                      color: "var(--color-icon-accent)",
                       flexShrink: 0,
                     }}
                   >
@@ -131,6 +130,14 @@ export default function About() {
           </ScrollReveal>
         </div>
       </div>
+
+      <style jsx global>{`
+        @media (max-width: 768px) {
+          .about-highlights-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

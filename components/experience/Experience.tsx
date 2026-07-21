@@ -27,7 +27,7 @@ export default function Experience() {
               bottom: "8px",
               width: "2px",
               background:
-                "linear-gradient(to bottom, var(--color-accent), var(--color-accent-purple), transparent)",
+                "linear-gradient(to bottom, var(--color-accent), var(--color-text-muted), transparent)",
               borderRadius: "1px",
             }}
           />
@@ -49,21 +49,10 @@ export default function Experience() {
                       background: "var(--color-bg-primary)",
                       zIndex: 2,
                     }}
-                  >
-                    {exp.status === "current" && (
-                      <div
-                        style={{
-                          position: "absolute",
-                          inset: "3px",
-                          borderRadius: "50%",
-                          background: "var(--color-accent)",
-                        }}
-                      />
-                    )}
-                  </div>
+                  />
 
                   <div
-                    className="glass"
+                    className="glass hover-glow"
                     style={{
                       padding: "28px",
                       borderRadius: "20px",
@@ -112,7 +101,9 @@ export default function Experience() {
                             fontSize: "0.9rem",
                           }}
                         >
-                          <Briefcase size={14} />
+                          <span style={{ color: "var(--color-icon-accent)", display: "flex" }}>
+                            <Briefcase size={14} />
+                          </span>
                           {exp.company}
                         </div>
                       </div>
@@ -122,17 +113,9 @@ export default function Experience() {
                           borderRadius: "100px",
                           fontSize: "0.78rem",
                           fontWeight: 600,
-                          background:
-                            exp.status === "current"
-                              ? "rgba(74, 222, 128, 0.1)"
-                              : "rgba(91, 140, 255, 0.1)",
-                          color:
-                            exp.status === "current" ? "#4ADE80" : "var(--color-accent)",
-                          border: `1px solid ${
-                            exp.status === "current"
-                              ? "rgba(74, 222, 128, 0.2)"
-                              : "rgba(91, 140, 255, 0.2)"
-                          }`,
+                          background: "rgba(255, 255, 255, 0.06)",
+                          color: "var(--color-accent)",
+                          border: "1px solid var(--color-border-hover)",
                         }}
                       >
                         {exp.duration}
@@ -169,7 +152,7 @@ export default function Experience() {
                                 marginTop: "4px",
                                 flexShrink: 0,
                                 color: isMetric
-                                  ? "var(--color-accent)"
+                                  ? "var(--color-icon-accent)"
                                   : "var(--color-text-muted)",
                               }}
                             >

@@ -25,17 +25,12 @@ export async function POST(req: NextRequest) {
     const resendApiKey = process.env.RESEND_API_KEY;
 
     if (!resendApiKey) {
-      // Fallback: return a mailto link for the client to handle
       return NextResponse.json(
         {
-          fallback: true,
-          mailto: `mailto:deepmirpuri7@gmail.com?subject=${encodeURIComponent(
-            `Portfolio Contact: ${name}`
-          )}&body=${encodeURIComponent(
-            `From: ${name} (${email})\n\n${message}`
-          )}`,
+          error:
+            "Contact form is temporarily unavailable. Please email directly at deepmirpuri7@gmail.com.",
         },
-        { status: 200 }
+        { status: 503 }
       );
     }
 

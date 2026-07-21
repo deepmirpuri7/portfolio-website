@@ -40,11 +40,11 @@ export default function Skills() {
         style={{
           width: "500px",
           height: "500px",
-          background: "var(--color-accent-purple)",
+          background: "rgba(127, 90, 240, 0.05)",
           top: "50%",
           left: "-200px",
           transform: "translateY(-50%)",
-          opacity: 0.05,
+          opacity: 1,
         }}
       />
 
@@ -64,7 +64,7 @@ export default function Skills() {
           {skillCategories.map((category, catIndex) => (
             <ScrollReveal key={category.name} delay={catIndex * 0.08}>
               <div
-                className="glass"
+                className="glass hover-glow"
                 style={{
                   padding: "28px",
                   borderRadius: "20px",
@@ -99,8 +99,8 @@ export default function Skills() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      background: "rgba(91, 140, 255, 0.1)",
-                      color: "var(--color-accent)",
+                      background: "rgba(255, 255, 255, 0.06)",
+                      color: "var(--color-icon-accent)",
                     }}
                   >
                     {iconMap[category.icon]}
@@ -133,8 +133,8 @@ export default function Skills() {
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.color = "var(--color-accent)";
-                        e.currentTarget.style.borderColor = "rgba(91, 140, 255, 0.3)";
-                        e.currentTarget.style.background = "rgba(91, 140, 255, 0.05)";
+                        e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.15)";
+                        e.currentTarget.style.background = "rgba(255, 255, 255, 0.04)";
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.color = "var(--color-text-secondary)";

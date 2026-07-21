@@ -5,6 +5,23 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import { GraduationCap, MapPin, Trophy, School } from "lucide-react";
 
 export default function Education() {
+  const loyolaAchievements = [
+    "Quality Assurance Cell Representative",
+    "Assistant Class Representative",
+    "Cultural Participation Award",
+    "Silver Medal, Inter-Departmental Chess Tournament (2nd place)",
+  ];
+
+  const schoolAchievements = [
+    "3rd Place — District Maths Olympiad",
+    "2nd Place — District Science Olympiad",
+    "2nd Place — District English Olympiad",
+    "Top 10 District-Level Participant — Spell Bee",
+    "Top 10 District-Level Participant — Talent Examination",
+    "School Culturals Participant — Debating",
+    "School Culturals Participant — Block and Tackle",
+  ];
+
   return (
     <section
       id="education"
@@ -32,7 +49,7 @@ export default function Education() {
           {/* Primary — Loyola College */}
           <ScrollReveal delay={0.1}>
             <div
-              className="glass"
+              className="glass hover-glow"
               style={{
                 padding: "32px",
                 borderRadius: "20px",
@@ -80,8 +97,8 @@ export default function Education() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    background: "rgba(91, 140, 255, 0.1)",
-                    color: "var(--color-accent)",
+                    background: "rgba(255, 255, 255, 0.06)",
+                    color: "var(--color-icon-accent)",
                     flexShrink: 0,
                   }}
                 >
@@ -128,9 +145,9 @@ export default function Education() {
                         borderRadius: "8px",
                         fontSize: "0.82rem",
                         fontWeight: 600,
-                        background: "rgba(91, 140, 255, 0.1)",
+                        background: "rgba(255, 255, 255, 0.06)",
                         color: "var(--color-accent)",
-                        border: "1px solid rgba(91, 140, 255, 0.15)",
+                        border: "1px solid var(--color-border-hover)",
                       }}
                     >
                       2023 – 2026
@@ -157,10 +174,53 @@ export default function Education() {
                       gap: "8px",
                       color: "var(--color-text-secondary)",
                       fontSize: "0.88rem",
+                      marginBottom: "20px",
                     }}
                   >
-                    <Trophy size={15} style={{ color: "var(--color-accent)" }} />
+                    <Trophy size={15} style={{ color: "var(--color-icon-accent)" }} />
                     First Class with Distinction
+                  </div>
+
+                  {/* Achievements */}
+                  <div
+                    style={{
+                      paddingTop: "4px",
+                    }}
+                  >
+                    <ul
+                      style={{
+                        listStyle: "none",
+                        padding: 0,
+                        margin: 0,
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "8px",
+                      }}
+                    >
+                      {loyolaAchievements.map((achievement) => (
+                        <li
+                          key={achievement}
+                          style={{
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: "10px",
+                            fontSize: "0.88rem",
+                            color: "var(--color-text-secondary)",
+                            lineHeight: 1.5,
+                          }}
+                        >
+                          <span
+                            style={{
+                              color: "var(--color-text-muted)",
+                              fontSize: "0.9rem",
+                            }}
+                          >
+                            ★
+                          </span>
+                          {achievement}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -170,9 +230,9 @@ export default function Education() {
           {/* Secondary — School */}
           <ScrollReveal delay={0.2}>
             <div
-              className="glass"
+              className="glass hover-glow"
               style={{
-                padding: "24px 28px",
+                padding: "28px",
                 borderRadius: "16px",
                 transition: "all var(--transition-base)",
                 cursor: "default",
@@ -189,7 +249,7 @@ export default function Education() {
               <div
                 style={{
                   display: "flex",
-                  alignItems: "center",
+                  alignItems: "flex-start",
                   gap: "16px",
                 }}
               >
@@ -213,11 +273,50 @@ export default function Education() {
                     style={{
                       fontSize: "0.95rem",
                       fontWeight: 600,
-                      marginBottom: "4px",
+                      marginBottom: "8px",
                     }}
                   >
                     Sindhi Model Sr. Sec. School
                   </h3>
+
+                  {/* Board & Stream */}
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "8px",
+                      marginBottom: "12px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        padding: "4px 12px",
+                        borderRadius: "6px",
+                        fontSize: "0.78rem",
+                        fontWeight: 600,
+                        background: "rgba(255, 255, 255, 0.06)",
+                        color: "var(--color-accent)",
+                        border: "1px solid var(--color-border)",
+                      }}
+                    >
+                      CBSE
+                    </span>
+                    <span
+                      style={{
+                        padding: "4px 12px",
+                        borderRadius: "6px",
+                        fontSize: "0.78rem",
+                        fontWeight: 500,
+                        background: "rgba(255, 255, 255, 0.04)",
+                        color: "var(--color-text-secondary)",
+                        border: "1px solid var(--color-border)",
+                      }}
+                    >
+                      Commerce with Computer Science
+                    </span>
+                  </div>
+
+                  {/* Percentages */}
                   <div
                     style={{
                       display: "flex",
@@ -225,11 +324,54 @@ export default function Education() {
                       gap: "12px",
                       fontSize: "0.82rem",
                       color: "var(--color-text-muted)",
+                      marginBottom: "16px",
                     }}
                   >
                     <span>Class 12: 84%</span>
                     <span style={{ color: "var(--color-border)" }}>•</span>
                     <span>Class 10: 83%</span>
+                  </div>
+
+                  {/* Achievements */}
+                  <div
+                    style={{
+                      paddingTop: "8px",
+                    }}
+                  >
+                    <ul
+                      style={{
+                        listStyle: "none",
+                        padding: 0,
+                        margin: 0,
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "6px",
+                      }}
+                    >
+                      {schoolAchievements.map((achievement) => (
+                        <li
+                          key={achievement}
+                          style={{
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: "10px",
+                            fontSize: "0.85rem",
+                            color: "var(--color-text-secondary)",
+                            lineHeight: 1.5,
+                          }}
+                        >
+                          <span
+                            style={{
+                              color: "var(--color-text-muted)",
+                              fontSize: "0.9rem",
+                            }}
+                          >
+                            ★
+                          </span>
+                          {achievement}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>

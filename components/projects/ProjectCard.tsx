@@ -40,7 +40,7 @@ export default function ProjectCard({
         role="button"
         tabIndex={0}
         aria-label={`View details for ${project.title}`}
-        className="glass"
+        className="glass hover-glow"
         style={{
           padding: "32px",
           borderRadius: "20px",
@@ -78,9 +78,9 @@ export default function ProjectCard({
               borderRadius: "6px",
               fontSize: "0.75rem",
               fontWeight: 600,
-              background: "rgba(91, 140, 255, 0.1)",
+              background: "rgba(255, 255, 255, 0.06)",
               color: "var(--color-accent)",
-              border: "1px solid rgba(91, 140, 255, 0.15)",
+              border: "1px solid var(--color-border-hover)",
             }}
           >
             {project.category}
@@ -126,8 +126,8 @@ export default function ProjectCard({
           style={{
             padding: "12px 16px",
             borderRadius: "12px",
-            background: "rgba(91, 140, 255, 0.05)",
-            border: "1px solid rgba(91, 140, 255, 0.1)",
+            background: "rgba(255, 255, 255, 0.04)",
+            border: "1px solid var(--color-border)",
             marginBottom: "20px",
             fontSize: "0.85rem",
             fontWeight: 600,

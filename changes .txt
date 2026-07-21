@@ -1,0 +1,48 @@
+design changes- 
+remove the blue accent colour, make it grey and black only. minimalism. maybe add some purple but very very unnoticable. 
+make the website fit into the mobile screen with no room to scroll right, fix the navbar on the mobile screen to work properly.
+
+put the "available for opportunities" on the left side, and change it to looking for opportunities. 
+
+techincal changes - make the email work. there is an error when i pick an app to mail to, and then it doesnt show my email.
+
+change the "About me" heading to "About"
+remove the first person description. start with: a computer applications graduate..
+
+do not mention the number of internships i have done, just say multiple or something synonimus
+
+remove em dashes from the about description. 
+Remove OPEN TO WORK in the four tabs below about section.
+
+add proper terms in machine learning technical skills that i have worked with before. keep the most important ones and remove the useless ones and baasic ones like linear regression and svm. add industrial standard ones that i have worked with before, like automation and computer vision.
+
+in the internships section, remove the current icons, i have completed all my internships in the past.
+
+Certifications:
+do not make it so that i have to scroll to the right to see all my certifications. make it vertical scrolling.
+
+in education:
+under loyola college, 
+add other important achievements in college such as:
+quality assurance cell representative
+assistant class representative
+cultural participation award
+second place in inter-departmental chess tournament.
+
+under schooling,
+add cbse, and commerce with computer science as it is important for recruiters
+
+social impact:
+BLOOM INDIA
+i had two roles in bloom india, so add media team head as a single role and add curriculum development executive below that so that its obvious i had two roles. 
+in the participants reached, we reached around 100+ participants instead of 200+. remove the 5 locations portion entirely. and instead of 8 workshop MODULES, just put 8 workshops
+
+OUTREACH
+instead of 500+ students reached, add 200+ people helped, and also add another section that says 30+ events conducted.
+
+
+KEY ACHIEVEMENTS, 
+these achievements arent exactly true, refer to my resume and add real achievements like 5 medals across debating events in college cultiral events, 2nd place in chess tournament, arduino prototyping workshop, and other technical achievements that i have produced through my projects. Refer to my resume attached. 
+
+Fix the get in touch section to send a message to me without prompting to open another email application. 
+

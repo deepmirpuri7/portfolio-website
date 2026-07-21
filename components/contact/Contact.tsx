@@ -32,13 +32,6 @@ export default function Contact() {
 
       const data = await res.json();
 
-      if (data.fallback) {
-        // No Resend key configured — open mailto
-        window.location.href = data.mailto;
-        setStatus("success");
-        return;
-      }
-
       if (!res.ok) {
         throw new Error(data.error || "Failed to send message.");
       }
@@ -111,7 +104,7 @@ export default function Contact() {
                   style={inputStyle}
                   onFocus={(e) => {
                     e.currentTarget.style.borderColor = "var(--color-accent)";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91, 140, 255, 0.1)";
+                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 255, 255, 0.08)";
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.borderColor = "var(--color-border)";
@@ -143,7 +136,7 @@ export default function Contact() {
                   style={inputStyle}
                   onFocus={(e) => {
                     e.currentTarget.style.borderColor = "var(--color-accent)";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91, 140, 255, 0.1)";
+                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 255, 255, 0.08)";
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.borderColor = "var(--color-border)";
@@ -179,7 +172,7 @@ export default function Contact() {
                   }}
                   onFocus={(e) => {
                     e.currentTarget.style.borderColor = "var(--color-accent)";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91, 140, 255, 0.1)";
+                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 255, 255, 0.08)";
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.borderColor = "var(--color-border)";
@@ -282,8 +275,8 @@ export default function Contact() {
                   marginBottom: "16px",
                 }}
               >
-                I&apos;m currently looking for AI/ML or backend engineering roles. Whether you have
-                an opportunity, a question, or just want to say hello — I&apos;d love to hear from
+                Currently looking for AI/ML or backend engineering roles. Whether you have
+                an opportunity, a question, or just want to say hello, would love to hear from
                 you.
               </p>
 
@@ -309,7 +302,7 @@ export default function Contact() {
                   href={href}
                   target={href.startsWith("mailto") ? undefined : "_blank"}
                   rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                  className="glass"
+                  className="glass hover-glow"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -337,8 +330,8 @@ export default function Contact() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      background: "rgba(91, 140, 255, 0.1)",
-                      color: "var(--color-accent)",
+                      background: "rgba(255, 255, 255, 0.06)",
+                      color: "var(--color-icon-accent)",
                       flexShrink: 0,
                     }}
                   >

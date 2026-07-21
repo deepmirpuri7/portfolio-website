@@ -25,8 +25,8 @@ export const experiences: Experience[] = [
     id: "elevate-labs-python",
     title: "Python Development Intern",
     company: "Elevate Labs",
-    duration: "Current",
-    status: "current",
+    duration: "Completed",
+    status: "completed",
     bullets: [
       "Backend scripting and automation for internal tools and APIs",
       "Used requests, json, BeautifulSoup for scraping, parsing, and data integration",
@@ -37,8 +37,8 @@ export const experiences: Experience[] = [
     id: "elevate-labs-ml",
     title: "Machine Learning Intern",
     company: "Elevate Labs",
-    duration: "Current",
-    status: "current",
+    duration: "Completed",
+    status: "completed",
     bullets: [
       "Built and tested ML models on structured/unstructured datasets",
       "Preprocessing, feature engineering, and evaluation of classification models (SVM, KNN, ensemble methods)",

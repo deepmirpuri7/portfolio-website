@@ -30,16 +30,16 @@ export default function Hero() {
         overflow: "hidden",
       }}
     >
-      {/* Ambient gradient orbs */}
+      {/* Ambient gradient orbs — subtle purple wash */}
       <div
         className="ambient-gradient"
         style={{
           width: "600px",
           height: "600px",
-          background: "var(--color-accent)",
+          background: "rgba(127, 90, 240, 0.05)",
           top: "-200px",
           right: "-200px",
-          opacity: 0.08,
+          opacity: 1,
         }}
       />
       <div
@@ -47,10 +47,10 @@ export default function Hero() {
         style={{
           width: "500px",
           height: "500px",
-          background: "var(--color-accent-purple)",
+          background: "rgba(127, 90, 240, 0.05)",
           bottom: "-150px",
           left: "-150px",
-          opacity: 0.06,
+          opacity: 1,
         }}
       />
 
@@ -62,37 +62,48 @@ export default function Hero() {
           zIndex: 1,
           textAlign: "center",
           maxWidth: "900px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
         }}
       >
-        {/* Status badge */}
-        <motion.div {...fadeUp(0.1)}>
+      <motion.div
+        initial={prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: "-100%" }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        style={{
+          position: "absolute",
+          top: "120px",
+          left: 0,
+          zIndex: 10,
+        }}
+      >
+        <span
+          className="glass"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            padding: "8px 20px 8px 16px",
+            borderRadius: "0 100px 100px 0",
+            fontSize: "0.85rem",
+            fontWeight: 500,
+            color: "var(--color-text-secondary)",
+            borderLeft: "none",
+          }}
+        >
           <span
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "8px 20px",
-              borderRadius: "100px",
-              fontSize: "0.85rem",
-              fontWeight: 500,
-              color: "var(--color-accent)",
-              border: "1px solid rgba(91, 140, 255, 0.2)",
-              background: "rgba(91, 140, 255, 0.05)",
-              marginBottom: "32px",
+              width: "8px",
+              height: "8px",
+              borderRadius: "50%",
+              background: "#4ADE80",
+              boxShadow: "0 0 8px rgba(74, 222, 128, 0.5)",
             }}
-          >
-            <span
-              style={{
-                width: "8px",
-                height: "8px",
-                borderRadius: "50%",
-                background: "#4ADE80",
-                boxShadow: "0 0 8px rgba(74, 222, 128, 0.5)",
-              }}
-            />
-            Available for opportunities
-          </span>
-        </motion.div>
+          />
+          Looking for opportunities
+        </span>
+      </motion.div>
 
         {/* Name */}
         <motion.h1 className="text-display" style={{ marginBottom: "20px" }} {...fadeUp(0.2)}>
@@ -186,6 +197,7 @@ export default function Hero() {
               target={href.startsWith("mailto") ? undefined : "_blank"}
               rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
               aria-label={label}
+              className="hover-glow"
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -200,15 +212,13 @@ export default function Hero() {
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = "var(--color-accent)";
-                e.currentTarget.style.color = "var(--color-accent)";
+                e.currentTarget.style.color = "var(--color-icon-accent)";
                 e.currentTarget.style.transform = "translateY(-3px)";
-                e.currentTarget.style.boxShadow = "var(--shadow-glow)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = "var(--color-border)";
                 e.currentTarget.style.color = "var(--color-text-secondary)";
                 e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "none";
               }}
             >
               {icon}
